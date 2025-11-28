@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Birthday Reminder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      margin-top: 60px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 16px;
+      position: fixed;
+      z-index: 1;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      font-size: 17px;
+      transition: visibility 0s, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Student Birthday Reminder</h1>
+  <p>Check console or wait for toast notifications if any birthdays are today.</p>
+
+  <div id="toast"></div>
+
+  <script>
+    // List of students with their date of birth (YYYY-MM-DD)
+    const students = [
+      { name: "Sai Kiran", dob: "2006-11-28" },
+      { name: "Ananya", dob: "2005-03-14" },
+      { name: "Rahul", dob: "2006-07-22" },
+      { name: "Divya", dob: "2006-11-28" }
+    ];
+
+    // Get today's date (month and day only)
+    const today = new Date();
+    const todayMonth = today.getMonth() + 1; // 0-indexed
+    const todayDay = today.getDate();
+
+    // Function to show toast notification
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "show";
+      setTimeout(() => toast.className = toast.className.replace("show", ""), 4000);
+    }
+
+    // Compare each student's DOB
+    let birthdayFound = false;
+    students.forEach(student => {
+      const dob = new Date(student.dob);
+      const month = dob.getMonth() + 1;
+      const day = dob.getDate();
+
+      if (month === todayMonth && day === todayDay) {
+        birthdayFound = true;
+        showToast(`🎉 It's ${student.name}'s Birthday Today! 🎂`);
+        console.log(`It's ${student.name}'s birthday today!`);
+      }
+    });
+
+    if (!birthdayFound) {
+      console.log("No birthdays today.");
+    }
+  </script>
+</body>
+</html>
